@@ -13,6 +13,9 @@
     "මොහොතක් කරුණාකර ඉන්න...",
   ];
 
+  /** GitHub Pages ස්ථිතික අනුවාදයේද (build:pages) පමණක් true */
+  const DEMO = document.querySelector('meta[name="pds-mode"]')?.content === "demo";
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const form = $("#ask-form");
   const questionInput = $("#question");
@@ -218,6 +221,26 @@
     return frag;
   }
 
+  /* ── නිදර්ශන අනුවාදය (GitHub Pages): AI සේවාවක් නොමැත ── */
+  function showDemoNotice() {
+    questionText.textContent = questionInput.value.trim();
+    area.hidden = false;
+    card.classList.add("out-of-scope");
+    $("#answer-kicker").textContent = "නිදර්ශන අනුවාදය";
+    $("#answer-title").textContent = "සජීවී AI පිළිතුරු සේවාව මෙහි සක්‍රීය නොවේ";
+    $("#answer-body").replaceChildren(
+      ...renderRichText(
+        "මෙය GitHub Pages හි සත්කාරක ස්ථිතික (static) අනුවාදයයි. මෙහි සර්වරයක් (server) නොමැති බැවින් AI පිළිතුරු නිපදවිය නොහැක.\n\n" +
+          "සජීවී පිළිතුරු සඳහා AI සේවාව සමඟ සත්කාරක වූ අනුවාදය (Vercel) භාවිත කරන්න — සබැඳිය README හි ඇත."
+      )
+    );
+    $("#key-points-block").hidden = true;
+    $("#sources-block").hidden = true;
+    $("#practice-block").hidden = true;
+    showOnly(card);
+    scrollToAnswer();
+  }
+
   /* ── API ඉල්ලීම ── */
   async function ask(question) {
     lastQuestion = question;
@@ -252,6 +275,12 @@
       questionInput.focus();
       questionInput.style.borderColor = "rgba(224, 122, 95, 0.6)";
       setTimeout(() => (questionInput.style.borderColor = ""), 1400);
+      return;
+    }
+    if (DEMO) {
+      area.hidden = false;
+      card.classList.remove("out-of-scope");
+      showDemoNotice();
       return;
     }
     ask(q);

@@ -5,10 +5,12 @@
   "description": "පුණ්‍යානුමෝදනා ධර්මවිමංසා — සිංහල බෞද්ධ ධර්ම ප්‍රශ්නෝත්තර වෙබ් අඩවිය",
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "build:pages": "node scripts/build-pages.mjs",
+    "start:mock": "node scripts/serve.mjs"
   }
 }
