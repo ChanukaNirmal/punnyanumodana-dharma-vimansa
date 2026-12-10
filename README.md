@@ -42,17 +42,26 @@ npm run start:mock         # AI_MOCK=1 — නිදර්ශන පිළිත
    | Key | Value |
    |---|---|
    | `GEMINI_API_KEY` | ඔබේ යතුර (අනිවාර්යයි) |
-   | `GEMINI_MODEL` | `gemini-2.5-flash` (විකල්ප) |
+   | `GEMINI_MODEL` | `gemini-flash-lite-latest` (විකල්ප) |
 
 6. **Deploy** කරන්න. තත්ත්වය බැලීමට: `https://<your-site>.vercel.app/api/health`
 
    ```json
-   { "ok": true, "ai": "ready", "provider": "gemini", "model": "gemini-2.5-flash", "runtime": "vercel" }
+   { "ok": true, "ai": "ready", "provider": "gemini", "model": "gemini-flash-lite-latest", "runtime": "vercel" }
    ```
 
    `"ai": "unconfigured"` ලෙස පෙනේ නම් — යතුර වැරදියි හෝ Redeploy කර නැත.
 
-මිල: Vercel Hobby පැකේජය නොමිලේ. Gemini 2.5 Flash හි නොමිලේ දෛනික සීමාවක් (quota) ඇත.
+මිල: Vercel Hobby පැකේජය නොමිලේ. Gemini හි නොමිලේ දෛනික සීමාවක් (quota) ඇත.
+
+> **`GEMINI_MODEL` කුමක්ද?** Google විටින් විට ආකෘති ඉවත් කරයි (`gemini-2.5-flash` දැන් නව පරිශීලකයන්ට 404 — "no longer available").
+> එබැවින් පෙරනිමිය `gemini-flash-lite-latest` ලෙස තබා ඇත (වේගවත්, ස්ථාවර — පිළිතුරු තත්පර 3–5ක්).
+> ආකෘතියක් ඉවත් කළ විට හෝ තාවකාලිකව කාර්යබහුල වූ විට (503) සේවාදායකය ස්වයංක්‍රීයව වෙනත් ආකෘතියක් උත්සාහ කරයි.
+> ගැඹුරු පිළිතුරු අවශ්‍ය නම් `GEMINI_MODEL=gemini-3.6-flash` ලෙස යොදන්න (මන්දගාමී, තත්පර 10–20).
+>
+> **දෝෂ පණිවිඩ:** `/api/ask` පිළිතුරේ `code` අගය බලන්න — `quota_exceeded` (429 · දෛනික සීමාව ඉක්මවා ඇත),
+> `credentials_rejected` (503 · යතුර වැරදියි), `ai_http_404` (ආකෘතිය නොමැත — `GEMINI_MODEL` ඉවත් කරන්න), `timeout` (504).
+> Vercel → **Logs** තුළ `[ask] <code> status=... · <detail>` පේළියෙන් සැබෑ හේතුව පෙනේ.
 
 ### Vercel සඳහා අමතර පරිසර විචල්‍ය (විකල්ප)
 
@@ -61,7 +70,7 @@ npm run start:mock         # AI_MOCK=1 — නිදර්ශන පිළිත
 | `RATE_MAX` | `8` | එක් IP එකකට විනාඩි 10කට උපරිම ඉල්ලීම් ගණන |
 | `MAX_QUESTION_LENGTH` | `1200` | ප්‍රශ්නයේ උපරිම අක්ෂර |
 | `GEMINI_THINKING_BUDGET` | `0` | 0 = වේගවත්; 512–2048 = ගැඹුරු පිළිතුරු |
-| `AI_TIMEOUT_MS` | `60000` | AI ඉල්ලීමේ කාල සීමාව |
+| `AI_TIMEOUT_MS` | `55000` | AI ඉල්ලීමේ කාල සීමාව (Vercel function සීමාවට යටින්) |
 
 ටිපි: Vercel serverless හි හුදෙකලාව ධාවනය වන instance කිහිපයක් ඇති බැවින් rate limit එක සම්පූර්ණයෙන් මධ්‍යගත නොවේ;
 සැබෑ මට්ටමේ rate limiting සඳහා Gemini හි quota සීමා භාවිත කරන්න (AI Studio හි quota සකසන්න).
@@ -106,7 +115,7 @@ Render හි ආරම්භ කිරීමේ විධානය (Start Comma
 |---|---|
 | `AI_PROVIDER` | `gemini` හෝ `openai` (හිස් නම් යතුර අනුව ස්වයංක්‍රීය) |
 | `GEMINI_API_KEY` | Google Gemini යතුර |
-| `GEMINI_MODEL` | පෙරනිමි `gemini-2.5-flash` |
+| `GEMINI_MODEL` | පෙරනිමි `gemini-3.6-flash` |
 | `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` | OpenAI-අනුකූල (OpenAI, DeepSeek, OpenRouter) විකල්පය |
 | `AI_MOCK` | `1` = AI යතුරක් නැතිව නිදර්ශන ප්‍රතිදානය |
 

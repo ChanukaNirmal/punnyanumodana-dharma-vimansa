@@ -3,7 +3,11 @@
   "framework": null,
   "builds": [
     { "src": "public/**/*", "use": "@vercel/static" },
-    { "src": "api/index.js", "use": "@vercel/node", "config": { "includeFiles": ["lib/**", "public/**"] } }
+    {
+      "src": "api/index.js",
+      "use": "@vercel/node",
+      "config": { "includeFiles": ["lib/**", "public/**"], "maxDuration": 60 }
+    }
   ],
   "routes": [
     { "src": "/api/ask", "dest": "/api/index.js" },

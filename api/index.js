@@ -5,7 +5,7 @@
  * Vercel හි පවතින env vars ස්වයංක්‍රීයව process.env තුළ ඇත.
  * Vercel Dashboard → Settings → Environment Variables වෙතින් පහත අගයන් යොදන්න:
  *   GEMINI_API_KEY   (අවශ්‍ය)
- *   GEMINI_MODEL     (අවශ්‍ය නැත — පෙරනිමි: gemini-2.5-flash)
+ *   GEMINI_MODEL     (අවශ්‍ය නැත — පෙරනිමි: gemini-flash-lite-latest)
  *   TRUST_PROXY=1    (අවශ්‍ය නැත — Vercel හි ස්වයංක්‍රීයව සක්‍රීය වේ)
  *   RATE_MAX         (අවශ්‍ය නැත — Vercel හි පෙරනිමි 8)
  */
